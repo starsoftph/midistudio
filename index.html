@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MidiStudio — Free DAW-Style MIDI & Karaoke Editor | StarSoft Media</title>
+  <title>MidiStudio — Full-Pledged Karaoke App & DAW-Style MIDI Editor | StarSoft Media</title>
   <style>
     :root {
       --bg-dark: #0b0e14;
@@ -222,6 +222,46 @@
       font-size: 0.98rem;
     }
 
+    /* Update Banner */
+    .whats-new {
+      background: linear-gradient(135deg, rgba(29, 140, 248, 0.12), rgba(19, 24, 34, 0.95));
+      border: 1px solid rgba(29, 140, 248, 0.4);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .whats-new-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge-new {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .whats-new ul {
+      margin-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .whats-new strong {
+      color: var(--text-main);
+    }
+
     /* Feature Grid */
     .grid-3 {
       display: grid;
@@ -405,8 +445,8 @@
   <script>
     const MIDISTUDIO_CONFIG = {
       // Paste your actual direct download link inside the quotes below:
-      downloadUrl: "https://www.mediafire.com/file/7xl18a8lb4n0mns/MidiStudio.zip/file",
-      version: "v1.0",
+      downloadUrl: "https://www.mediafire.com/file/63l35a185wns7fq/MidiStudio.zip/file",
+      version: "v0.31.3",
       fileSize: "Windows 64-bit (.NET 8)",
       releaseDate: "2026"
     };
@@ -415,7 +455,7 @@
   <header>
     <div class="nav-container">
       <div class="brand">
-        <div class="brand-badge">🎹</div>
+        <div class="brand-badge">🎤</div>
         <div>MidiStudio <span class="sub">by @RickRolledDev &amp; StarSoft Media</span></div>
       </div>
       <nav>
@@ -431,11 +471,10 @@
 
   <div class="hero">
     <div class="hero-inner">
-      <div class="pill-tag">Built on .NET 8 &bull; Built-In Tyros 4 SoundFont (.sf2) &bull; Freeware</div>
-      <h1>The All-In-One DAW-Style <span>MIDI &amp; Karaoke</span> Editor</h1>
+      <div class="pill-tag">Detached Karaoke Window (DKW) &bull; Full-Pledged Karaoke App &bull; DAW MIDI Studio</div>
+      <h1>Full-Pledged <span>Karaoke App</span> &amp; DAW MIDI Studio</h1>
       <p>
-        Inspired by <strong>LMMS</strong>, <strong>MT &amp; Ample VSTs</strong>, and <strong>vanBasco’s Karaoke Player</strong>.
-        Arrange tracks, edit lyrics, add song metadata, and hear realistic instruments out of the box—no external VST plugins required.
+        Not just a MIDI editor anymore—<strong>MidiStudio</strong> is now a full-fledged karaoke player and arrangement studio with a <strong>Detached Karaoke Window (DKW)</strong> for multi-screen/projector setups, <strong>Swiper</strong> guitar strumming, and a built-in Tyros 4 (<code>.sf2</code>) soundbank out of the box.
       </p>
       <div class="cta-group">
         <a id="hero-download-btn" href="#" class="btn-primary" target="_blank" rel="noopener">
@@ -444,16 +483,47 @@
         <a href="#quickstart" class="btn-secondary">Beginner Guide</a>
       </div>
       <div class="meta-line" id="hero-meta-text">
-        Freeware for Windows 10 / 11 (64-bit) &bull; Closed-Source Free Use
+        v0.31.3 &bull; Freeware for Windows 10 / 11 (64-bit) &bull; Closed-Source Free Use
       </div>
     </div>
   </div>
 
   <section id="features">
-    <h2 class="section-title">Everything Karaoke &amp; MIDI Arrangers Need</h2>
-    <p class="section-sub">Stop juggling three separate apps just to edit notes, sync lyrics, and audition sounds.</p>
+    <div class="whats-new">
+      <div class="whats-new-header">
+        <span class="badge-new">Now Live</span>
+        <strong>Detached Karaoke Window (DKW), Swiper Strummer &amp; SongHub / DVD Compatibility</strong>
+      </div>
+      <ul>
+        <li><strong>Detached Karaoke Window (DKW):</strong> Pop out the karaoke display onto a second screen, TV, or projector for singers while keeping the DAW workspace, instruments, and mixer on your main monitor.</li>
+        <li><strong>Swiper Guitar Strumming Plugin:</strong> Built-in nuance strummer across guitar instruments with chord shaping (<code>Auto shape</code>), bass voicing (<code>Root bass</code>), intensity presets (such as <code>Medium</code>), and one-click <code>Strum ↓ Down</code>, <code>Strum ↑ Up</code>, and <code>Un-strum</code> controls.</li>
+        <li><strong>Full-Pledged Karaoke App + Live Screen Preview:</strong> Sing, preview, and switch the Lyrics panel to <code>Style: Karaoke</code> for real-time syllable sweeping over a karaoke screen background.</li>
+        <li><strong>SongHub &amp; DVD Karaoke Machine Support:</strong> Exported <code>.mid</code> and <code>.kar</code> files work seamlessly on <strong>SongHub</strong> and standard <strong>DVD karaoke machines</strong>.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Karaoke Performance + Full DAW Editing</h2>
+    <p class="section-sub">Sing, run dual-screen karaoke, arrange, strum, mix, and export without switching between separate apps.</p>
 
     <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🖥️</span>
+        <h3>Detached Karaoke Window (DKW)</h3>
+        <p>Send the karaoke screen to a secondary display, TV, or projector for singers while keeping the DAW song editor, instruments, and mixer on your main screen.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🎸</span>
+        <h3>Swiper Guitar Strumming Plugin</h3>
+        <p>Add natural downstrokes and upstrokes across guitar tracks with chord shaping, root bass voicing, intensity presets, and instant <code>Strum ↓ Down</code>, <code>Strum ↑ Up</code>, and <code>Un-strum</code> controls.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🎤</span>
+        <h3>Full-Pledged Karaoke App &amp; Live Screen</h3>
+        <p>Run karaoke playback with real-time syllable sweeping, custom background visuals, font scaling, and instant track/key control—all inside one studio.</p>
+      </div>
+
       <div class="card">
         <span class="card-icon">🎛️</span>
         <h3>Built-In Tyros 4 SF2 &amp; VST-Style Rack</h3>
@@ -467,27 +537,9 @@
       </div>
 
       <div class="card">
-        <span class="card-icon">🎤</span>
-        <h3>vanBasco-Inspired Lyric Editor</h3>
-        <p>View, edit, style, and time-sync karaoke lyrics in real time right alongside your MIDI tracks with an intuitive layout familiar to classic karaoke creators.</p>
-      </div>
-
-      <div class="card">
         <span class="card-icon">🏷️</span>
-        <h3>Full Karaoke Support &amp; Metadata</h3>
-        <p>Open, edit, and save across MIDI and karaoke formats (<code>.mid</code>, <code>.kar</code>, and more), and embed song titles, artists, arranger credits, and headers directly into your files.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🎹</span>
-        <h3>Hardware MIDI Controller Ready</h3>
-        <p>Plug in any USB MIDI keyboard or controller to audition Tyros 4 patches live, test melodies, and play directly into your arrangement without complex routing.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">⚡</span>
-        <h3>Fast .NET 8 Performance</h3>
-        <p>Engineered on .NET 8 for snappy UI rendering, low-latency playback, and lightweight operation without bloated plugin folders.</p>
+        <h3>SongHub, DVD Karaoke &amp; Metadata</h3>
+        <p>Compatible with SongHub, DVD karaoke machines, and PC karaoke apps (<code>.mid</code>, <code>.kar</code>, and more)—plus built-in song title, artist, and arranger metadata editing.</p>
       </div>
     </div>
   </section>
@@ -504,7 +556,7 @@
           </li>
           <li>
             <span class="step-num">2</span>
-            <div><strong>Instrument Window (Center):</strong> Shows the visual instrument playing that track. Switch Tyros 4 patches or tweak Volume, Pan, Reverb, and Chorus.</div>
+            <div><strong>Instrument Window (Center):</strong> Shows the visual instrument playing that track. Switch Tyros 4 patches, tweak Volume/Pan/Reverb/Chorus, or use <strong>Swiper</strong> on guitars.</div>
           </li>
           <li>
             <span class="step-num">3</span>
@@ -512,7 +564,7 @@
           </li>
           <li>
             <span class="step-num">4</span>
-            <div><strong>Lyrics (Right) &amp; Mixer (Bottom):</strong> Edit or preview timed karaoke lyrics on the right, and balance channel volumes with the Mixer sliders below.</div>
+            <div><strong>Lyrics / DKW (Right) &amp; Mixer (Bottom):</strong> Sing or sync karaoke lyrics (use <code>Style: Karaoke</code> or pop out the <strong>Detached Karaoke Window</strong> to a second screen/projector), and balance channel volumes with the Mixer sliders below.</div>
           </li>
         </ul>
       </div>
@@ -559,11 +611,12 @@
       <div>
         <h2 class="section-title">Download MidiStudio</h2>
         <p style="color: var(--text-muted); margin-top: 0.4rem;">
-          100% free to download and use for personal or commercial MIDI and karaoke projects.
+          100% free to download and use for personal or commercial karaoke and MIDI projects.
         </p>
         <ul class="spec-list">
-          <li>Windows 10 / Windows 11 (64-bit)</li>
-          <li>Built on .NET 8 with bundled Tyros 4 SoundFont (.sf2)</li>
+          <li>Detached Karaoke Window (DKW) for multi-screen &amp; projector setups</li>
+          <li>Full-fledged Karaoke App + DAW-style MIDI/KAR editor with Swiper strummer</li>
+          <li>Windows 10 / Windows 11 (64-bit) &bull; Bundled Tyros 4 (.sf2) &bull; SongHub &amp; DVD Karaoke ready</li>
           <li>Closed-source freeware by @RickRolledDev &amp; StarSoft Media</li>
         </ul>
         <div class="notice">
@@ -572,8 +625,8 @@
       </div>
 
       <div style="text-align: center; background: var(--bg-dark); padding: 1.75rem; border-radius: 12px; border: 1px solid var(--border);">
-        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎤🎹</div>
-        <div style="font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;" id="card-version-title">MidiStudio v1.0</div>
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎤🖥️🎸</div>
+        <div style="font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;" id="card-version-title">MidiStudio v0.31.3</div>
         <div style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.25rem;" id="card-version-sub">Windows 64-bit &bull; Freeware</div>
         <a id="box-download-btn" href="#" class="btn-primary" style="width: 100%; justify-content: center;" target="_blank" rel="noopener">
           ⬇ Download Now
@@ -590,7 +643,7 @@
       Copyright &copy; 2026 <strong>@RickRolledDev</strong> &amp; <strong>StarSoft Media</strong>. All rights reserved. Closed-Source Freeware.
     </p>
     <p style="margin-top: 0.35rem; font-size: 0.78rem;">
-      MidiStudio is an independent creation. Tyros is a trademark of Yamaha Corporation; LMMS, Ample, MT, and vanBasco belong to their respective owners.
+      MidiStudio is an independent creation. Tyros is a trademark of Yamaha Corporation; SongHub, LMMS, Ample, MT, and vanBasco belong to their respective owners.
     </p>
   </footer>
 
