@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MidiStudio — Free DAW-Style MIDI & Karaoke Editor | StarSoft Media</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-panel: #131822;
+      --bg-card: #181f2c;
+      --border: #263145;
+      --accent: #1d8cf8;
+      --accent-glow: rgba(29, 140, 248, 0.35);
+      --accent-green: #22c55e;
+      --text-main: #e8eef7;
+      --text-muted: #94a3b8;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "Consolas", "Cascadia Code", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0d2b52, #1d8cf8);
+      border: 1px solid #4da6ff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px var(--accent-glow);
+      font-size: 1.05rem;
+    }
+
+    .brand span.sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 0.35rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(29, 140, 248, 0.16), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(29, 140, 248, 0.12);
+      border: 1px solid rgba(29, 140, 248, 0.35);
+      color: #7cc0ff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #4da6ff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #1d8cf8, #0066cc);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 10px;
+      border: 1px solid #5cb3ff;
+      box-shadow: 0 6px 24px var(--accent-glow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(29, 140, 248, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.98rem;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(29, 140, 248, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Two-column panels (Beginner Guide + Numpad) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-top: 1rem;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(29, 140, 248, 0.18);
+      border: 1px solid var(--accent);
+      color: #7cc0ff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .step-list strong {
+      color: var(--text-main);
+    }
+
+    /* Numpad table */
+    .key-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .key-table th,
+    .key-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .key-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    kbd {
+      background: #1e2636;
+      border: 1px solid #384663;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 0.18rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #7cc0ff;
+    }
+
+    /* Download & Info Box */
+    .download-box {
+      background: linear-gradient(145deg, #131a27, #0f1520);
+      border: 1px solid #2b3b57;
+      border-radius: 16px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.85rem;
+    }
+
+    .spec-list li::before {
+      content: "✓ ";
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .notice {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #080a0f;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       EASY CONFIGURATION: EDIT YOUR DOWNLOAD LINK & VERSION DETAILS BELOW
+       ===================================================================== -->
+  <script>
+    const MIDISTUDIO_CONFIG = {
+      // Paste your actual direct download link inside the quotes below:
+      downloadUrl: "https://www.mediafire.com/file/7xl18a8lb4n0mns/MidiStudio.zip/file",
+      version: "v1.0",
+      fileSize: "Windows 64-bit (.NET 8)",
+      releaseDate: "2026"
+    };
+  </script>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-badge">🎹</div>
+        <div>MidiStudio <span class="sub">by @RickRolledDev &amp; StarSoft Media</span></div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="pill-tag">Built on .NET 8 &bull; Built-In Tyros 4 SoundFont (.sf2) &bull; Freeware</div>
+      <h1>The All-In-One DAW-Style <span>MIDI &amp; Karaoke</span> Editor</h1>
+      <p>
+        Inspired by <strong>LMMS</strong>, <strong>MT &amp; Ample VSTs</strong>, and <strong>vanBasco’s Karaoke Player</strong>.
+        Arrange tracks, edit lyrics, add song metadata, and hear realistic instruments out of the box—no external VST plugins required.
+      </p>
+      <div class="cta-group">
+        <a id="hero-download-btn" href="#" class="btn-primary" target="_blank" rel="noopener">
+          ⬇ Download MidiStudio Free
+        </a>
+        <a href="#quickstart" class="btn-secondary">Beginner Guide</a>
+      </div>
+      <div class="meta-line" id="hero-meta-text">
+        Freeware for Windows 10 / 11 (64-bit) &bull; Closed-Source Free Use
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2 class="section-title">Everything Karaoke &amp; MIDI Arrangers Need</h2>
+    <p class="section-sub">Stop juggling three separate apps just to edit notes, sync lyrics, and audition sounds.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🎛️</span>
+        <h3>Built-In Tyros 4 SF2 &amp; VST-Style Rack</h3>
+        <p>Pre-loaded with a Tyros 4 <code>.sf2</code> soundbank and custom visual instrument windows (piano, strings, pads, guitars, bass, flute, drumkit) with live visualizers—zero external VSTs needed.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🎼</span>
+        <h3>LMMS-Inspired DAW Workspace</h3>
+        <p>Arrange full songs in the multi-track Song Editor, fine-tune notes in the Piano Roll, punch in drum patterns in the Beat + Bassline Editor, and balance tracks in the Channel Mixer.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🎤</span>
+        <h3>vanBasco-Inspired Lyric Editor</h3>
+        <p>View, edit, style, and time-sync karaoke lyrics in real time right alongside your MIDI tracks with an intuitive layout familiar to classic karaoke creators.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🏷️</span>
+        <h3>Full Karaoke Support &amp; Metadata</h3>
+        <p>Open, edit, and save across MIDI and karaoke formats (<code>.mid</code>, <code>.kar</code>, and more), and embed song titles, artists, arranger credits, and headers directly into your files.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🎹</span>
+        <h3>Hardware MIDI Controller Ready</h3>
+        <p>Plug in any USB MIDI keyboard or controller to audition Tyros 4 patches live, test melodies, and play directly into your arrangement without complex routing.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <h3>Fast .NET 8 Performance</h3>
+        <p>Engineered on .NET 8 for snappy UI rendering, low-latency playback, and lightweight operation without bloated plugin folders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="split-grid">
+      <div class="panel-box">
+        <h2 class="section-title">New to DAWs Like LMMS?</h2>
+        <p class="section-sub">Once you know the 4 main panels, MidiStudio is simple to navigate:</p>
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>Song Editor (Top Left):</strong> Your track list. Click a track's gear/name to open its instrument, or double-click a colored block to edit notes.</div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>Instrument Window (Center):</strong> Shows the visual instrument playing that track. Switch Tyros 4 patches or tweak Volume, Pan, Reverb, and Chorus.</div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>Piano Roll &amp; Beat Editor:</strong> Double-click a melody track for the Piano Roll, or open the drum track for the Beat + Bassline step grid.</div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div><strong>Lyrics (Right) &amp; Mixer (Bottom):</strong> Edit or preview timed karaoke lyrics on the right, and balance channel volumes with the Mixer sliders below.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel-box" id="controls">
+        <h2 class="section-title">No MIDI Controller? Use Your Keyboard</h2>
+        <p class="section-sub">Play notes on an FL Studio-style typing layout and control pitch &amp; wobble live from your Numpad (keep <strong>Num Lock ON</strong>):</p>
+        <table class="key-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Expression Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd>Numpad 5</kbd></td>
+              <td>Wobble (Modulation 100)</td>
+            </tr>
+            <tr>
+              <td><kbd>Numpad 8</kbd></td>
+              <td>Pitch Up (Full)</td>
+            </tr>
+            <tr>
+              <td><kbd>Numpad 6</kbd></td>
+              <td>Pitch Up (Half)</td>
+            </tr>
+            <tr>
+              <td><kbd>Numpad 4</kbd></td>
+              <td>Pitch Down (Half)</td>
+            </tr>
+            <tr>
+              <td><kbd>Numpad 2</kbd></td>
+              <td>Pitch Down (Full)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="download-box">
+      <div>
+        <h2 class="section-title">Download MidiStudio</h2>
+        <p style="color: var(--text-muted); margin-top: 0.4rem;">
+          100% free to download and use for personal or commercial MIDI and karaoke projects.
+        </p>
+        <ul class="spec-list">
+          <li>Windows 10 / Windows 11 (64-bit)</li>
+          <li>Built on .NET 8 with bundled Tyros 4 SoundFont (.sf2)</li>
+          <li>Closed-source freeware by @RickRolledDev &amp; StarSoft Media</li>
+        </ul>
+        <div class="notice">
+          <strong>Windows SmartScreen Tip:</strong> Because MidiStudio is newly published and unsigned, Windows may show a <em>"Windows protected your PC"</em> popup on first run. Click <strong>More info &rarr; Run anyway</strong> to start.
+        </div>
+      </div>
+
+      <div style="text-align: center; background: var(--bg-dark); padding: 1.75rem; border-radius: 12px; border: 1px solid var(--border);">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎤🎹</div>
+        <div style="font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;" id="card-version-title">MidiStudio v1.0</div>
+        <div style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.25rem;" id="card-version-sub">Windows 64-bit &bull; Freeware</div>
+        <a id="box-download-btn" href="#" class="btn-primary" style="width: 100%; justify-content: center;" target="_blank" rel="noopener">
+          ⬇ Download Now
+        </a>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.85rem;">
+          Please share a link to this page rather than re-uploading binaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Copyright &copy; 2026 <strong>@RickRolledDev</strong> &amp; <strong>StarSoft Media</strong>. All rights reserved. Closed-Source Freeware.
+    </p>
+    <p style="margin-top: 0.35rem; font-size: 0.78rem;">
+      MidiStudio is an independent creation. Tyros is a trademark of Yamaha Corporation; LMMS, Ample, MT, and vanBasco belong to their respective owners.
+    </p>
+  </footer>
+
+  <script>
+    // Automatically applies your download link and version info from MIDISTUDIO_CONFIG above
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroBtn = document.getElementById("hero-download-btn");
+      const boxBtn = document.getElementById("box-download-btn");
+      const heroMeta = document.getElementById("hero-meta-text");
+      const cardTitle = document.getElementById("card-version-title");
+      const cardSub = document.getElementById("card-version-sub");
+
+      if (heroBtn) heroBtn.href = MIDISTUDIO_CONFIG.downloadUrl;
+      if (boxBtn) boxBtn.href = MIDISTUDIO_CONFIG.downloadUrl;
+      if (heroMeta) {
+        heroMeta.textContent = `${MIDISTUDIO_CONFIG.version} • ${MIDISTUDIO_CONFIG.fileSize} • Closed-Source Freeware`;
+      }
+      if (cardTitle) cardTitle.textContent = `MidiStudio ${MIDISTUDIO_CONFIG.version}`;
+      if (cardSub) cardSub.textContent = `${MIDISTUDIO_CONFIG.fileSize} • Freeware`;
+    });
+  </script>
+</body>
+</html>
