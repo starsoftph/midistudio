@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MidiStudio — Full-Pledged Karaoke App & DAW-Style MIDI Editor | StarSoft Media</title>
+  <title>MidiStudio All-In-One Karaoke Suite — MidiStudio + TheTyros | StarSoft Media</title>
   <style>
     :root {
       --bg-dark: #0b0e14;
@@ -12,6 +12,7 @@
       --border: #263145;
       --accent: #1d8cf8;
       --accent-glow: rgba(29, 140, 248, 0.35);
+      --accent-gold: #f59e0b;
       --accent-green: #22c55e;
       --text-main: #e8eef7;
       --text-muted: #94a3b8;
@@ -106,12 +107,12 @@
       position: relative;
       padding: 4.5rem 1.5rem 3.5rem;
       text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(29, 140, 248, 0.16), transparent 65%);
+      background: radial-gradient(circle at 50% 0%, rgba(29, 140, 248, 0.18), transparent 65%);
       border-bottom: 1px solid var(--border);
     }
 
     .hero-inner {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -122,7 +123,7 @@
       background: rgba(29, 140, 248, 0.12);
       border: 1px solid rgba(29, 140, 248, 0.35);
       color: #7cc0ff;
-      padding: 0.35rem 0.9rem;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -137,8 +138,14 @@
       letter-spacing: -0.5px;
     }
 
-    .hero h1 span {
+    .hero h1 span.blue {
       background: linear-gradient(90deg, #4da6ff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 span.gold {
+      background: linear-gradient(90deg, #fbbf24, #fde68a);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -146,7 +153,7 @@
     .hero p {
       color: var(--text-muted);
       font-size: 1.08rem;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto 2rem;
     }
 
@@ -220,6 +227,93 @@
       color: var(--text-muted);
       margin-bottom: 2rem;
       font-size: 0.98rem;
+    }
+
+    /* Suite Showcase (2 Apps in 1 Portable Folder) */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .suite-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .suite-card.studio {
+      border-color: rgba(29, 140, 248, 0.45);
+      background: linear-gradient(160deg, rgba(29, 140, 248, 0.1), var(--bg-panel) 55%);
+    }
+
+    .suite-card.tyros {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), var(--bg-panel) 55%);
+    }
+
+    .folder-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .suite-card.studio .folder-pill {
+      background: rgba(29, 140, 248, 0.16);
+      border: 1px solid rgba(29, 140, 248, 0.4);
+      color: #7cc0ff;
+    }
+
+    .suite-card.tyros .folder-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .suite-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .suite-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .suite-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .suite-card.studio ul li::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .suite-card.tyros ul li::before {
+      content: "▸ ";
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .suite-card strong {
+      color: var(--text-main);
     }
 
     /* Update Banner */
@@ -299,7 +393,7 @@
       font-size: 0.92rem;
     }
 
-    /* Two-column panels (Beginner Guide + Numpad) */
+    /* Two-column panels (Beginner Guide + Controls) */
     .split-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -348,17 +442,17 @@
       color: var(--text-main);
     }
 
-    /* Numpad table */
+    /* Controls table */
     .key-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 1rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .key-table th,
     .key-table td {
-      padding: 0.65rem 0.75rem;
+      padding: 0.6rem 0.7rem;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
@@ -366,7 +460,7 @@
     .key-table th {
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -376,9 +470,9 @@
       border: 1px solid #384663;
       border-bottom-width: 2px;
       border-radius: 5px;
-      padding: 0.18rem 0.5rem;
+      padding: 0.16rem 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #7cc0ff;
     }
 
@@ -392,6 +486,18 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
       align-items: center;
+    }
+
+    .zip-tree {
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: #93c5fd;
+      margin-top: 1rem;
+      line-height: 1.55;
     }
 
     .spec-list {
@@ -444,10 +550,10 @@
        ===================================================================== -->
   <script>
     const MIDISTUDIO_CONFIG = {
-      // Paste your actual direct download link inside the quotes below:
-      downloadUrl: "https://www.mediafire.com/file/63l35a185wns7fq/MidiStudio.zip/file",
-      version: "v0.31.3",
-      fileSize: "Windows 64-bit (.NET 8)",
+      // Paste your actual direct download link for the All-In-One ZIP below:
+      downloadUrl: "https://www.mediafire.com/file/dddm15unkj4a9c4/MidiStudio+TheTyros.rar/file",
+      version: "v0.31.3 All-In-One Suite",
+      fileSize: "Windows 64-bit (.NET 8) • Portable Bundle",
       releaseDate: "2026"
     };
   </script>
@@ -456,13 +562,13 @@
     <div class="nav-container">
       <div class="brand">
         <div class="brand-badge">🎤</div>
-        <div>MidiStudio <span class="sub">by @RickRolledDev &amp; StarSoft Media</span></div>
+        <div>MidiStudio <span class="sub">All-In-One Karaoke Suite &bull; by @RickRolledDev &amp; StarSoft Media</span></div>
       </div>
       <nav>
         <ul>
+          <li><a href="#suite">Suite</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#quickstart">Quick Start</a></li>
-          <li><a href="#controls">Controls</a></li>
           <li><a href="#download">Download</a></li>
         </ul>
       </nav>
@@ -471,75 +577,99 @@
 
   <div class="hero">
     <div class="hero-inner">
-      <div class="pill-tag">Detached Karaoke Window (DKW) &bull; Full-Pledged Karaoke App &bull; DAW MIDI Studio</div>
-      <h1>Full-Pledged <span>Karaoke App</span> &amp; DAW MIDI Studio</h1>
+      <div class="pill-tag">All-In-One Karaoke Suite &bull; MidiStudio.exe + TheTyros.exe &bull; Shared Tyros.sf2</div>
+      <h1>The <span class="blue">All-In-One</span> <span class="gold">Karaoke Suite</span></h1>
       <p>
-        Not just a MIDI editor anymore—<strong>MidiStudio</strong> is now a full-fledged karaoke player and arrangement studio with a <strong>Detached Karaoke Window (DKW)</strong> for multi-screen/projector setups, <strong>Swiper</strong> guitar strumming, and a built-in Tyros 4 (<code>.sf2</code>) soundbank out of the box.
+        Two portable <strong>.NET 8</strong> apps inside one shared folder with a built-in <strong>Tyros.sf2</strong> soundbank, pre-made sample files, <strong>Swiper</strong> guitar strumming, <strong>Detached Karaoke Window (DKW)</strong>, and hardware-style videoke song queuing.
       </p>
       <div class="cta-group">
         <a id="hero-download-btn" href="#" class="btn-primary" target="_blank" rel="noopener">
-          ⬇ Download MidiStudio Free
+          ⬇ Download All-In-One Suite
         </a>
-        <a href="#quickstart" class="btn-secondary">Beginner Guide</a>
+        <a href="#quickstart" class="btn-secondary">How It Works</a>
       </div>
       <div class="meta-line" id="hero-meta-text">
-        v0.31.3 &bull; Freeware for Windows 10 / 11 (64-bit) &bull; Closed-Source Free Use
+        v0.31.3 All-In-One Suite &bull; Windows 10 / 11 (64-bit) &bull; Closed-Source Freeware
       </div>
     </div>
   </div>
 
-  <section id="features">
-    <div class="whats-new">
+  <section id="suite">
+    <h2 class="section-title">Two Apps in One Portable Folder</h2>
+    <p class="section-sub">Both executables run side by side in the same folder, sharing <code>Tyros.sf2</code>, <code>background\</code>, <code>database\</code>, <code>projects\</code>, and <code>songs\</code>.</p>
+
+    <div class="suite-grid">
+      <div class="suite-card studio">
+        <div class="folder-pill">MidiStudio.exe + projects\</div>
+        <h3>MidiStudio — DAW &amp; Karaoke Creator</h3>
+        <p>Arrange songs, strum guitars, mix channels, sync lyrics, and export ready-to-sing <code>.kar</code> files into <code>songs\</code>.</p>
+        <ul>
+          <li><strong>Swiper Guitar Strummer:</strong> Natural down/up strokes, <code>Auto shape</code> chords, <code>Root bass</code> voicing, and <code>Un-strum</code> on guitar tracks.</li>
+          <li><strong>Detached Karaoke Window (DKW):</strong> Send the karaoke screen to a second display or projector while keeping the DAW on your main screen.</li>
+          <li><strong>Sample Projects Included:</strong> Open ready-made files in <code>projects\</code> and export as <code>00001 - Title - Artist.kar</code> into <code>songs\</code>.</li>
+        </ul>
+      </div>
+
+      <div class="suite-card tyros">
+        <div class="folder-pill">TheTyros.exe + songs\</div>
+        <h3>TheTyros — Portable Videoke Machine</h3>
+        <p>Portable PC videoke player modeled after classic hardware videoke units—reading <code>00001 - Title - Artist.kar</code> tracks from <code>songs\</code>.</p>
+        <ul>
+          <li><strong>Song Number Entry &amp; Songbook:</strong> Punch in song numbers or browse indexed tracks, then <strong>Reserve</strong> or <strong>Play Now</strong>.</li>
+          <li><strong>Clean Prefix &amp; Duplicate Handling:</strong> Automatically indexes valid <code>Number - Title - Artist.kar</code> files while ignoring duplicates or invalid prefixes.</li>
+          <li><strong>Live Videoke Controls:</strong> Adjust Key Transpose, Tempo, Melody Guide, and full-screen karaoke visuals on the fly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="whats-new" id="features">
       <div class="whats-new-header">
-        <span class="badge-new">Now Live</span>
-        <strong>Detached Karaoke Window (DKW), Swiper Strummer &amp; SongHub / DVD Compatibility</strong>
+        <span class="badge-new">Suite Highlights</span>
+        <strong>Everything Bundled Together Out of the Box</strong>
       </div>
       <ul>
-        <li><strong>Detached Karaoke Window (DKW):</strong> Pop out the karaoke display onto a second screen, TV, or projector for singers while keeping the DAW workspace, instruments, and mixer on your main monitor.</li>
-        <li><strong>Swiper Guitar Strumming Plugin:</strong> Built-in nuance strummer across guitar instruments with chord shaping (<code>Auto shape</code>), bass voicing (<code>Root bass</code>), intensity presets (such as <code>Medium</code>), and one-click <code>Strum ↓ Down</code>, <code>Strum ↑ Up</code>, and <code>Un-strum</code> controls.</li>
-        <li><strong>Full-Pledged Karaoke App + Live Screen Preview:</strong> Sing, preview, and switch the Lyrics panel to <code>Style: Karaoke</code> for real-time syllable sweeping over a karaoke screen background.</li>
-        <li><strong>SongHub &amp; DVD Karaoke Machine Support:</strong> Exported <code>.mid</code> and <code>.kar</code> files work seamlessly on <strong>SongHub</strong> and standard <strong>DVD karaoke machines</strong>.</li>
+        <li><strong>Single-Folder Portable Setup:</strong> <code>MidiStudio.exe</code> and <code>TheTyros.exe</code> share <code>Tyros.sf2</code>, <code>background\</code>, <code>database\</code>, <code>projects\</code>, and <code>songs\</code> with zero installation required.</li>
+        <li><strong>Sample Project &amp; Karaoke Files Included:</strong> Test immediately with pre-made files in <code>projects\</code> and <code>songs\</code>, or export your own <code>00001 - Title - Artist.kar</code> tracks.</li>
+        <li><strong>Swiper Strummer + DKW Dual-Screen Karaoke:</strong> Strum natural chords in MidiStudio and run live karaoke displays with Detached Karaoke Window (DKW) or TheTyros.</li>
+        <li><strong>SongHub &amp; DVD Karaoke Ready:</strong> Exported <code>.mid</code> and <code>.kar</code> files also work on <strong>SongHub</strong> and standard <strong>DVD karaoke machines</strong>.</li>
       </ul>
     </div>
 
-    <h2 class="section-title">Karaoke Performance + Full DAW Editing</h2>
-    <p class="section-sub">Sing, run dual-screen karaoke, arrange, strum, mix, and export without switching between separate apps.</p>
-
     <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🔢</span>
+        <h3>Videoke Number &amp; Queue System</h3>
+        <p>Type song numbers, browse the songbook, queue reservations, and control key/tempo live in <strong>TheTyros.exe</strong>.</p>
+      </div>
+
       <div class="card">
         <span class="card-icon">🖥️</span>
         <h3>Detached Karaoke Window (DKW)</h3>
-        <p>Send the karaoke screen to a secondary display, TV, or projector for singers while keeping the DAW song editor, instruments, and mixer on your main screen.</p>
+        <p>Keep the DAW editor, instruments, and mixer on your main screen while sending lyrics to a second monitor or projector.</p>
       </div>
 
       <div class="card">
         <span class="card-icon">🎸</span>
-        <h3>Swiper Guitar Strumming Plugin</h3>
-        <p>Add natural downstrokes and upstrokes across guitar tracks with chord shaping, root bass voicing, intensity presets, and instant <code>Strum ↓ Down</code>, <code>Strum ↑ Up</code>, and <code>Un-strum</code> controls.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🎤</span>
-        <h3>Full-Pledged Karaoke App &amp; Live Screen</h3>
-        <p>Run karaoke playback with real-time syllable sweeping, custom background visuals, font scaling, and instant track/key control—all inside one studio.</p>
+        <h3>Swiper Guitar Strumming</h3>
+        <p>Add realistic down/up strums, chord shaping, root bass notes, and quick un-strum controls across guitar instruments.</p>
       </div>
 
       <div class="card">
         <span class="card-icon">🎛️</span>
-        <h3>Built-In Tyros 4 SF2 &amp; VST-Style Rack</h3>
-        <p>Pre-loaded with a Tyros 4 <code>.sf2</code> soundbank and custom visual instrument windows (piano, strings, pads, guitars, bass, flute, drumkit) with live visualizers—zero external VSTs needed.</p>
+        <h3>Shared Tyros.sf2 Soundbank</h3>
+        <p>Powered by a built-in Tyros 4 SoundFont in the root folder—no external VSTs or separate soundbank copies required.</p>
       </div>
 
       <div class="card">
-        <span class="card-icon">🎼</span>
-        <h3>LMMS-Inspired DAW Workspace</h3>
-        <p>Arrange full songs in the multi-track Song Editor, fine-tune notes in the Piano Roll, punch in drum patterns in the Beat + Bassline Editor, and balance tracks in the Channel Mixer.</p>
+        <span class="card-icon">📂</span>
+        <h3>Pre-Made Samples Included</h3>
+        <p>Ships with sample project files in <code>projects\</code> for MidiStudio and karaoke files in <code>songs\</code> for TheTyros.</p>
       </div>
 
       <div class="card">
         <span class="card-icon">🏷️</span>
-        <h3>SongHub, DVD Karaoke &amp; Metadata</h3>
-        <p>Compatible with SongHub, DVD karaoke machines, and PC karaoke apps (<code>.mid</code>, <code>.kar</code>, and more)—plus built-in song title, artist, and arranger metadata editing.</p>
+        <h3>KAR Export &amp; Multi-Player Support</h3>
+        <p>Export <code>00001 - Title - Artist.kar</code> files for <strong>TheTyros</strong>, or use <code>.mid</code> / <code>.kar</code> exports with <strong>SongHub</strong> and <strong>DVD karaoke</strong>.</p>
       </div>
     </div>
   </section>
@@ -547,58 +677,64 @@
   <section id="quickstart">
     <div class="split-grid">
       <div class="panel-box">
-        <h2 class="section-title">New to DAWs Like LMMS?</h2>
-        <p class="section-sub">Once you know the 4 main panels, MidiStudio is simple to navigate:</p>
+        <h2 class="section-title">Quick Start Guide</h2>
+        <p class="section-sub">Test the pre-made samples right away or create your own karaoke tracks:</p>
         <ul class="step-list">
           <li>
             <span class="step-num">1</span>
-            <div><strong>Song Editor (Top Left):</strong> Your track list. Click a track's gear/name to open its instrument, or double-click a colored block to edit notes.</div>
+            <div><strong>Unzip the Portable Folder:</strong> Extract everything into one folder containing <code>MidiStudio.exe</code>, <code>TheTyros.exe</code>, <code>Tyros.sf2</code>, <code>projects\</code>, <code>songs\</code>, <code>background\</code>, and <code>database\</code>.</div>
           </li>
           <li>
             <span class="step-num">2</span>
-            <div><strong>Instrument Window (Center):</strong> Shows the visual instrument playing that track. Switch Tyros 4 patches, tweak Volume/Pan/Reverb/Chorus, or use <strong>Swiper</strong> on guitars.</div>
+            <div><strong>Open a Sample Project in MidiStudio:</strong> Run <code>MidiStudio.exe</code> and load a file from <code>projects\</code> to edit tracks, strum guitars with <strong>Swiper</strong>, or test <code>Style: Karaoke</code> and <strong>DKW</strong>.</div>
           </li>
           <li>
             <span class="step-num">3</span>
-            <div><strong>Piano Roll &amp; Beat Editor:</strong> Double-click a melody track for the Piano Roll, or open the drum track for the Beat + Bassline step grid.</div>
+            <div><strong>Export as KAR to <code>songs\</code>:</strong> Export your track as <code>00001 - Title - Artist.kar</code> into <code>songs\</code> (duplicates or invalid filename prefixes are ignored by TheTyros).</div>
           </li>
           <li>
             <span class="step-num">4</span>
-            <div><strong>Lyrics / DKW (Right) &amp; Mixer (Bottom):</strong> Sing or sync karaoke lyrics (use <code>Style: Karaoke</code> or pop out the <strong>Detached Karaoke Window</strong> to a second screen/projector), and balance channel volumes with the Mixer sliders below.</div>
+            <div><strong>Sing in TheTyros:</strong> Run <code>TheTyros.exe</code>, enter a song number or open the songbook, press <strong>Reserve</strong> or <strong>Play</strong>, and sing along!</div>
           </li>
         </ul>
       </div>
 
       <div class="panel-box" id="controls">
-        <h2 class="section-title">No MIDI Controller? Use Your Keyboard</h2>
-        <p class="section-sub">Play notes on an FL Studio-style typing layout and control pitch &amp; wobble live from your Numpad (keep <strong>Num Lock ON</strong>):</p>
+        <h2 class="section-title">Quick Keyboard Shortcuts</h2>
+        <p class="section-sub">Essential keys for <strong>TheTyros</strong> videoke playback and <strong>MidiStudio</strong> expression:</p>
         <table class="key-table">
           <thead>
             <tr>
+              <th>App</th>
               <th>Key</th>
-              <th>Expression Effect</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><kbd>Numpad 5</kbd></td>
-              <td>Wobble (Modulation 100)</td>
+              <td><strong>TheTyros</strong></td>
+              <td><kbd>0</kbd> – <kbd>9</kbd></td>
+              <td>Type Song Number</td>
             </tr>
             <tr>
-              <td><kbd>Numpad 8</kbd></td>
-              <td>Pitch Up (Full)</td>
+              <td><strong>TheTyros</strong></td>
+              <td><kbd>Enter</kbd> / <kbd>Shift+Enter</kbd></td>
+              <td>Reserve Song / Play Now</td>
             </tr>
             <tr>
-              <td><kbd>Numpad 6</kbd></td>
-              <td>Pitch Up (Half)</td>
+              <td><strong>TheTyros</strong></td>
+              <td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>←</kbd> <kbd>→</kbd></td>
+              <td>Key Transpose / Tempo</td>
             </tr>
             <tr>
-              <td><kbd>Numpad 4</kbd></td>
-              <td>Pitch Down (Half)</td>
+              <td><strong>TheTyros</strong></td>
+              <td><kbd>B</kbd> / <kbd>M</kbd> / <kbd>F11</kbd></td>
+              <td>Songbook / Melody / Fullscreen</td>
             </tr>
             <tr>
-              <td><kbd>Numpad 2</kbd></td>
-              <td>Pitch Down (Full)</td>
+              <td><strong>MidiStudio</strong></td>
+              <td><kbd>Numpad 5,8,6,4,2</kbd></td>
+              <td>Wobble &amp; Pitch Bend (Num Lock ON)</td>
             </tr>
           </tbody>
         </table>
@@ -609,27 +745,33 @@
   <section id="download">
     <div class="download-box">
       <div>
-        <h2 class="section-title">Download MidiStudio</h2>
+        <h2 class="section-title">Download All-In-One Karaoke Suite</h2>
         <p style="color: var(--text-muted); margin-top: 0.4rem;">
-          100% free to download and use for personal or commercial karaoke and MIDI projects.
+          Portable Windows 64-bit (.NET 8) suite with both apps, shared <code>Tyros.sf2</code>, and sample project &amp; karaoke files.
         </p>
+        <div class="zip-tree">
+          MidiStudio_Suite\<br />
+          ├── MidiStudio.exe &amp; TheTyros.exe<br />
+          ├── Tyros.sf2 (Shared SoundFont)<br />
+          ├── projects\ (Sample MidiStudio projects)<br />
+          ├── songs\ (00001 - Title - Artist.kar files)<br />
+          ├── background\ &amp; database        </div>
         <ul class="spec-list">
-          <li>Detached Karaoke Window (DKW) for multi-screen &amp; projector setups</li>
-          <li>Full-fledged Karaoke App + DAW-style MIDI/KAR editor with Swiper strummer</li>
-          <li>Windows 10 / Windows 11 (64-bit) &bull; Bundled Tyros 4 (.sf2) &bull; SongHub &amp; DVD Karaoke ready</li>
+          <li>100% Freeware for personal, home videoke, and commercial use</li>
+          <li>Windows 10 / Windows 11 (64-bit) &bull; Zero-install portable folder</li>
           <li>Closed-source freeware by @RickRolledDev &amp; StarSoft Media</li>
         </ul>
         <div class="notice">
-          <strong>Windows SmartScreen Tip:</strong> Because MidiStudio is newly published and unsigned, Windows may show a <em>"Windows protected your PC"</em> popup on first run. Click <strong>More info &rarr; Run anyway</strong> to start.
+          <strong>Windows SmartScreen Tip:</strong> Because the executables are newly published and unsigned, Windows may show a <em>"Windows protected your PC"</em> prompt on first run. Click <strong>More info &rarr; Run anyway</strong> to start.
         </div>
       </div>
 
       <div style="text-align: center; background: var(--bg-dark); padding: 1.75rem; border-radius: 12px; border: 1px solid var(--border);">
-        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎤🖥️🎸</div>
-        <div style="font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;" id="card-version-title">MidiStudio v0.31.3</div>
-        <div style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.25rem;" id="card-version-sub">Windows 64-bit &bull; Freeware</div>
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">😅🎤🎹</div>
+        <div style="font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;" id="card-version-title">MidiStudio All-In-One Suite</div>
+        <div style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.25rem;" id="card-version-sub">2 Apps + Samples &bull; Freeware</div>
         <a id="box-download-btn" href="#" class="btn-primary" style="width: 100%; justify-content: center;" target="_blank" rel="noopener">
-          ⬇ Download Now
+          ⬇ Download Suite Now
         </a>
         <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.85rem;">
           Please share a link to this page rather than re-uploading binaries.
@@ -643,7 +785,7 @@
       Copyright &copy; 2026 <strong>@RickRolledDev</strong> &amp; <strong>StarSoft Media</strong>. All rights reserved. Closed-Source Freeware.
     </p>
     <p style="margin-top: 0.35rem; font-size: 0.78rem;">
-      MidiStudio is an independent creation. Tyros is a trademark of Yamaha Corporation; SongHub, LMMS, Ample, MT, and vanBasco belong to their respective owners.
+      MidiStudio and TheTyros are independent creations and are not affiliated with Yamaha Corporation or ThePlatinum. Tyros is a trademark of Yamaha Corporation; SongHub, LMMS, Ample, MT, and vanBasco belong to their respective owners.
     </p>
   </footer>
 
@@ -661,7 +803,7 @@
       if (heroMeta) {
         heroMeta.textContent = `${MIDISTUDIO_CONFIG.version} • ${MIDISTUDIO_CONFIG.fileSize} • Closed-Source Freeware`;
       }
-      if (cardTitle) cardTitle.textContent = `MidiStudio ${MIDISTUDIO_CONFIG.version}`;
+      if (cardTitle) cardTitle.textContent = MIDISTUDIO_CONFIG.version;
       if (cardSub) cardSub.textContent = `${MIDISTUDIO_CONFIG.fileSize} • Freeware`;
     });
   </script>
